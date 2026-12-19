@@ -1,0 +1,18 @@
+{
+  "name": "FITVERSE — AI Fitness & Nutrition",
+  "short_name": "FITVERSE",
+  "description": "Your Body. Your Data. Your Transformation. AI Meal Scanner, Workouts, Nutrition, BMI & Coaching.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#090b0f",
+  "theme_color": "#b8ff3c",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

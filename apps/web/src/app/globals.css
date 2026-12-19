@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #090b0f;
+  --bg-surface: #11151d;
+  --bg-elevated: #171c26;
+  --bg-glass: rgba(17, 21, 29, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #f4f7fb;
+  --text-secondary: #98a2b3;
+  --text-muted: #667085;
+  --accent: #b8ff3c;
+  --accent-hover: #a5f226;
+  --accent-foreground: #090b0f;
+  --accent-soft: rgba(184, 255, 60, 0.14);
+  --ai-violet: #8b5cf6;
+  --ai-violet-soft: rgba(139, 92, 246, 0.16);
+  --hydration-aqua: #22d3ee;
+  --nutrition-coral: #fb923c;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #38bdf8;
+}
+
+html.light {
+  --bg-canvas: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-elevated: #efece6;
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #65a30d;
+  --accent-hover: #4d7c0f;
+  --accent-foreground: #ffffff;
+  --accent-soft: rgba(101, 163, 13, 0.12);
+  --ai-violet: #7c3aed;
+  --ai-violet-soft: rgba(124, 58, 237, 0.12);
+  --hydration-aqua: #0891b2;
+  --nutrition-coral: #ea580c;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #0284c7;
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--text-primary);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-geist-sans), Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Apple Liquid Glass inspired frosted surface with solid contrast fallback */
+.glass-panel {
+  background: var(--bg-surface);
+}
+
+@supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+  .glass-panel {
+    background: var(--bg-glass);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}

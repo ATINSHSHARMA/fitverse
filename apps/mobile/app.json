@@ -1,0 +1,66 @@
+{
+  "expo": {
+    "name": "FITVERSE",
+    "slug": "fitverse",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "scheme": "fitverse",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#090B0F",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.fitverse.app",
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "FITVERSE uses your camera to scan meals, nutrition labels, and barcodes for nutrition tracking.",
+        "NSPhotoLibraryUsageDescription": "FITVERSE accesses your photo library so you can select meal photos or upload private body transformation photos.",
+        "NSFaceIDUsageDescription": "Use Face ID to protect your private fitness records and progress photos."
+      }
+    },
+    "android": {
+      "package": "com.fitverse.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#090B0F"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-apple-authentication",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow FITVERSE to access your camera to scan meals and barcodes."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow FITVERSE to access your photos for meal scanning and private transformation tracking."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#B8FF3C"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "replace-with-your-eas-project-id"
+      }
+    }
+  }
+}

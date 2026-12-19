@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FITVERSE 2.0 — Your Body. Your Data. Your Transformation.
 
-## Getting Started
+FITVERSE 2.0 is a monorepo AI-powered fitness, nutrition, and body transformation ecosystem built for India and global scalability.
 
-First, run the development server:
+## Monorepo Architecture
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```text
+apps/
+  web/                Next.js 16 App Router website, PWA, & server API routes
+  mobile/             Expo React Native Android & iOS mobile app
+packages/
+  core/               Shared TypeScript models, WHO/pediatric BMI, fitness math, Zod schemas, EN/HI i18n
+  design-system/      Shared Apple Liquid Glass color & typography tokens
+supabase/
+  migrations/         PostgreSQL schemas, triggers, RLS policies, private Storage & seed data
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 1. Backend & Environment Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Copy `.env.example` to `.env.local` (or `apps/web/.env.local`) and configure:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` (server-only)
+   - `OPENAI_API_KEY` (server-only; required for AI Coach, AI Camera Meal Scanner, and Voice Food Parser)
+   - `USDA_FDC_API_KEY` (optional; defaults to `DEMO_KEY` on server)
+   - `NEXT_PUBLIC_APP_URL`
+2. Run SQL migrations in order in Supabase SQL Editor:
+   - `supabase/migrations/0001_initial_schema.sql`
+   - `supabase/migrations/0002_seed_data.sql`
+   - `supabase/migrations/0003_fitverse_2_0_upgrades.sql`
+3. Copy `apps/mobile/.env.example` to `apps/mobile/.env` and set `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, and `EXPO_PUBLIC_API_BASE_URL`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 2. Running Web & Mobile Locally
 
-## Learn More
+- **Install monorepo dependencies:** `npm install --legacy-peer-deps`
+- **Run Web Dev Server (`http://localhost:3000`):** `npm run dev`
+- **Run Mobile Expo Dev Server:** `npm run dev:mobile`
+- **Run Tests / Lint / Typecheck / Web Production Build:**
+  - `npm test`
+  - `npm run lint`
+  - `npm run typecheck`
+  - `npm run build`
 
-To learn more about Next.js, take a look at the following resources:
+## 3. Building Downloadable Mobile Binaries (Android APK/AAB & iOS IPA)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Mobile builds are configured in `apps/mobile/eas.json` and `apps/mobile/app.json` using **Expo Application Services (EAS)**:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Install EAS CLI & sign in to your Expo account:
+   ```bash
+   npm install -g eas-cli
+   eas login
+   ```
+2. **Android APK (direct testing/sideload):**
+   ```bash
+   cd apps/mobile
+   eas build --platform android --profile preview
+   ```
+3. **Android AAB (Google Play Store production bundle):**
+   ```bash
+   cd apps/mobile
+   eas build --platform android --profile production
+   ```
+4. **iOS TestFlight / App Store Build (`.ipa`):**
+   ```bash
+   cd apps/mobile
+   eas build --platform ios --profile production
+   eas submit --platform ios
+   ```
+   **Important iOS Signing Note:** Unlike Android APKs, an iOS `.ipa` cannot be freely installed on arbitrary iPhones. Apple requires an active **Apple Developer Program** account, code-signing certificates, and provisioning profiles—either distributed via **TestFlight** (internal/external testing), the **App Store**, or **Ad-Hoc** (explicitly registered device UDIDs). On iOS Safari, users can also install FITVERSE immediately as a **PWA** via Share → *Add to Home Screen*.
 
-## Deploy on Vercel
+## 4. Website Deployment (Vercel)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Import the repository into Vercel and set the Root Directory to `apps/web` (or configure monorepo build command `npm run build`).
+2. Add environment variables from `.env.example` in Vercel Project Settings.
+3. Add your Vercel URL + `/auth/callback` to Supabase Auth Redirect URLs.
